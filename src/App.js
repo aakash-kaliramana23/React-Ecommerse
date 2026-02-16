@@ -1,23 +1,28 @@
 import logo from './logo.svg';
 import './App.css';
+import Navbar from './components/home/Navbar';
+import User from './components/home/User';
+import Admin from './components/home/Admin';
+import Footer from './components/home/Footer';
+import { useState } from 'react';
+import { Route, Routes } from 'react-router-dom';
+
 
 function App() {
+  const [isadmin,setAdmin]=useState(false)
+  
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div >
+    <Navbar setAdmin={setAdmin}/>
+    {/* {!isadmin ? <User/> : <Admin/>} */}
+
+x    <Routes>
+      <Route path='/user' element={<User/>}/>
+      <Route path='/admin' element={<Admin/>}/>
+
+     
+    </Routes>
+    <Footer/>
     </div>
   );
 }
